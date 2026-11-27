@@ -40,18 +40,17 @@ def procesarMensaje(
 
 ```scala
 
-// Cifrado César, letras A-Z y a-z
+// Cifrado César, letras A-Z 
   val cifradoCesar: (Char, Int) => Char = (c, k) => {
-    if (!c.isLetter || !((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) {
-      throw new IllegalArgumentException(s"Carácter no soportado en César: '$c'")
+    if (!(c >= 'A' && c <= 'Z')) {
+      throw new IllegalArgumentException(s"Solo se permiten letras mayúsculas (A-Z): '$c'")
     }
     if (k == 0) {
       throw new IllegalArgumentException("La clave César no puede ser 0.")
     }
 
-    val base = if (c.isUpper) 'A' else 'a'
-    val desplazamiento = ((c - base + k) % 26 + 26) % 26
-    (base + desplazamiento).toChar
+    val desplazamiento = ((c - 'A' + k) % 26 + 26) % 26
+    ('A' + desplazamiento).toChar
   }
 
   // Cifrado XOR usando el operador (^) sobre el código ASCII
